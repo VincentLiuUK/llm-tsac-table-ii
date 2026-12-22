@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute all six Table II rows from selected historical arrays. Python + NumPy."""
+"""Recompute Table II from the saved trajectories and target references."""
 import argparse
 import csv
 from decimal import Decimal, ROUND_HALF_UP
@@ -72,7 +72,7 @@ def semantic_action(events):
 
 
 def timing_record(row, evidence, score):
-    """Export clock/source distinctions; never invent arrival or full-preview events."""
+    """Collect recorded events, scheduled availability and acquisition times."""
     query=evidence['original_query']
     app=evidence['chosen_cohort_first_application']
     messages=evidence['message_bundle'].get('events',[])
@@ -94,23 +94,23 @@ def timing_record(row, evidence, score):
         receipt_step_label_time_s=value(receipt*.05 if receipt is not None else None),
         original_source_request_step=value(source_q),recorded_source_request_duration_s=value(duration),
         request_in_selected_execution_step='NA',
-        selected_request_reason='no API request in frozen replay' if llm else 'local adapter; no API request',
+        selected_request_reason='stored LLM response replayed without an API call' if llm else 'local adapter; no API request',
         candidate_first_exposed_step=value(applied),
-        candidate_timing_source='H applied frozen-plan event; D entry schedule, not a new LLM response' if llm else 'H local event; CPU duration unobserved' if applied is not None else 'inapplicable: no semantic candidate',
+        candidate_timing_source='recorded application of the replayed plan' if llm else 'recorded local application; CPU duration not measured' if applied is not None else 'base-reference tracking; no semantic candidate',
         derived_ready_step_ceil=value(ready),response_arrival_step='NA',response_arrival_wallclock='NA',
-        arrival_missing_reason='no independent historical request/arrival wallclock pair; replay schedule is not an arrival observation',
+        arrival_missing_reason='independent response-arrival timestamp not recorded' if llm else 'no API request',
         general_validator_step='NA',
-        validator_reason='source disabled; frozen planner bypasses LLM-only branch' if llm else 'non-LLM path does not enter general validator',
+        validator_reason='separate LLM validator disabled for this replay' if llm else 'separate LLM validator not used by this method',
         mode_application_step=value(applied),first_recorded_expert=first_expert,
         editor_diagnostic_available_step=value(applied if diag else None),
-        editor_evidence_scope='H diagnostics only; may include zero-delta directives and separate runtime edits; not a complete final actor preview',
-        first_complete_actor_preview_use_step='NA',preview_missing_reason='not logged in historical records',
+        editor_evidence_scope='first-application diagnostics and runtime edits; complete policy preview not saved',
+        first_complete_actor_preview_use_step='NA',preview_missing_reason='complete policy preview not recorded',
         first_8_sample_acquisition_step=acquisition_step,confirmation_step=score['confirmation_step'],
         acquisition_from_script_divergence_s=(acquisition_step-60)*.05 if acquisition_step!='NA' else 'NA',
         release_applicable=score['release_applicable'],release_time_s=score['release_time_s'],
         hold_safe=score['hold_safe'],task_success=score['task_success'],
-        score_evidence='D rescored from H selected trajectory and target reference',
-        event_clock='zero-based simulation index labels; loop step4 reads state3; no independent wallclock',
+        score_evidence='computed from the saved trajectory and target reference',
+        event_clock='zero-based simulation steps; loop step 4 reads state index 3',
         array_file=row['array_file'],input_file=row['input_file'])
 
 
