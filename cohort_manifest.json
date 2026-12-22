@@ -1,0 +1,36 @@
+{
+  "chosen_cohort": "latency_replay_20260831",
+  "historical_replay_run": "paper_evidence/20260831T162432+0800/full_runs/case2_latency_aware",
+  "historical_replay_driver": "paper_evidence/20260831T162432+0800/scripts/run_case2_latency_aware.py",
+  "original_run": "suite_eval_20260808_case1_cooperative_merge_v6_progress_tracking_heldout",
+  "evaluation_seed": 20260806,
+  "road_count": 12,
+  "conditions_per_road": 2,
+  "method_count": 6,
+  "checkpoint_sha256": "adc54cf6300b3bf37f2c2b5c634e37de25db9bcd48618378889e553885987121",
+  "runtime_commit": null,
+  "new_simulator_rollouts": 0,
+  "new_api_calls": 0,
+  "unique_two_sender_text_pairs": 8,
+  "roads": [
+    "town06/1149/-3",
+    "town06/1206/-3",
+    "town06/28/-3",
+    "town06/29/-3",
+    "town06/37/-3",
+    "town06/40/-3",
+    "town06/48/-4",
+    "town06/49/-3",
+    "town06/735/-3",
+    "town10hd/21/4",
+    "town10hd/255/-1",
+    "town10hd/6/-2"
+  ],
+  "tested_python": "3.11.15",
+  "tested_numpy": "2.4.6",
+  "packages_needed": [
+    "numpy"
+  ],
+  "score_entry": "recompute.py",
+  "reproduction_scope": "offline rescore/aggregate retained trajectories; no model replay, API or training"
+}

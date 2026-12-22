@@ -1,0 +1,138 @@
+{
+  "cohort": "latency_replay_20260831",
+  "trials": 144,
+  "methods": [
+    {
+      "method": "TSAC",
+      "release_valid_n": 12,
+      "release_denominator": 12,
+      "release_mean_s": 1.4,
+      "release_mean_exact": "7/5",
+      "release_mean_3dp": "1.400",
+      "hold_safe": 0,
+      "hold_denominator": 12,
+      "task_success": 12,
+      "task_denominator": 24,
+      "semantic_correct": "NA",
+      "semantic_denominator": "NA"
+    },
+    {
+      "method": "Classical gap/TTC",
+      "release_valid_n": 12,
+      "release_denominator": 12,
+      "release_mean_s": 1.0958333333333334,
+      "release_mean_exact": "263/240",
+      "release_mean_3dp": "1.096",
+      "hold_safe": 0,
+      "hold_denominator": 12,
+      "task_success": 12,
+      "task_denominator": 24,
+      "semantic_correct": 12,
+      "semantic_denominator": 24
+    },
+    {
+      "method": "Deterministic fast gate",
+      "release_valid_n": 12,
+      "release_denominator": 12,
+      "release_mean_s": 0.9958333333333333,
+      "release_mean_exact": "239/240",
+      "release_mean_3dp": "0.996",
+      "hold_safe": 0,
+      "hold_denominator": 12,
+      "task_success": 12,
+      "task_denominator": 24,
+      "semantic_correct": 12,
+      "semantic_denominator": 24
+    },
+    {
+      "method": "Keyword parser",
+      "release_valid_n": 12,
+      "release_denominator": 12,
+      "release_mean_s": 3.0125,
+      "release_mean_exact": "241/80",
+      "release_mean_3dp": "3.013",
+      "hold_safe": 12,
+      "hold_denominator": 12,
+      "task_success": 24,
+      "task_denominator": 24,
+      "semantic_correct": 15,
+      "semantic_denominator": 24
+    },
+    {
+      "method": "LLM-TSAC",
+      "release_valid_n": 12,
+      "release_denominator": 12,
+      "release_mean_s": 1.1458333333333333,
+      "release_mean_exact": "55/48",
+      "release_mean_3dp": "1.146",
+      "hold_safe": 12,
+      "hold_denominator": 12,
+      "task_success": 24,
+      "task_denominator": 24,
+      "semantic_correct": 24,
+      "semantic_denominator": 24
+    },
+    {
+      "method": "Direct label",
+      "release_valid_n": 12,
+      "release_denominator": 12,
+      "release_mean_s": 1.0833333333333333,
+      "release_mean_exact": "13/12",
+      "release_mean_3dp": "1.083",
+      "hold_safe": 12,
+      "hold_denominator": 12,
+      "task_success": 24,
+      "task_denominator": 24,
+      "semantic_correct": 24,
+      "semantic_denominator": 24
+    }
+  ],
+  "all_historical_success_flags_match": true,
+  "paired_means": {
+    "tsac_minus_llm_s": {
+      "exact": "61/240",
+      "value": 0.25416666666666665,
+      "display_3dp": "0.254"
+    },
+    "parser_minus_llm_s": {
+      "exact": "28/15",
+      "value": 1.8666666666666667,
+      "display_3dp": "1.867"
+    },
+    "llm_minus_direct_s": {
+      "exact": "1/16",
+      "value": 0.0625,
+      "display_3dp": "0.063"
+    }
+  },
+  "tsac_comparison": {
+    "relative_mean_improvement": 0.18154761904761904,
+    "ci95_percentile": [
+      0.23750000000000002,
+      0.275
+    ],
+    "bootstrap_samples": 20000,
+    "bootstrap_seed": 1455469305,
+    "bootstrap_stage": "latency_replay_20260831|release|baseline|navigation_time_s",
+    "road_order": [
+      "town06/1149/-3",
+      "town06/1206/-3",
+      "town06/28/-3",
+      "town06/29/-3",
+      "town06/37/-3",
+      "town06/40/-3",
+      "town06/48/-4",
+      "town06/49/-3",
+      "town06/735/-3",
+      "town10hd/21/4",
+      "town10hd/255/-1",
+      "town10hd/6/-2"
+    ],
+    "wins": 12,
+    "ties": 0,
+    "losses": 0,
+    "two_sided_exact_sign_p": 0.00048828125
+  },
+  "new_api_calls": 0,
+  "new_rollouts": 0
+}

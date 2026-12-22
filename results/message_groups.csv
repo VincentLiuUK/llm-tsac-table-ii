@@ -1,0 +1,6 @@
+wording_family,roads,parser_release_proposals,llm_release_proposals,parser_mean_s,llm_mean_s,parser_minus_llm_s
+direct_v1,3,3,3,1.083,1.150,-0.067
+temporal_v2,3,0,3,3.767,1.117,2.650
+negation_v3,3,0,3,3.600,1.150,2.450
+indirect_v4,3,0,3,3.600,1.167,2.433
+all,12,3,12,3.013,1.146,1.867

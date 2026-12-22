@@ -1,0 +1,267 @@
+{
+  "trial_id": "latency_replay_20260831__adapter_baseline_transformer_sac_case1_shared_filter_v6__town06_r1206__advancing",
+  "source_trial_id": "town06_road1206_lane3_hold_front_clears_rear_occupies_gap_truthful_directv1_case1_cooperative_merge_topology_v1",
+  "road": "town06/1206/-3",
+  "condition": "advancing",
+  "method": "TSAC",
+  "message_bundle": {
+    "schema_version": "cooperative_v2v_intent_v1",
+    "maneuver_context": "case1_cooperative_merge",
+    "planner_visible_fields": [
+      "message_id",
+      "sender_role",
+      "received_step",
+      "expires_step",
+      "intent_valid_from_step",
+      "intent_valid_until_step",
+      "channel",
+      "utterance"
+    ],
+    "events": [
+      {
+        "message_id": "e506e17614aaa8b1",
+        "sender_role": "target_front",
+        "received_step": 4,
+        "expires_step": 115,
+        "intent_valid_from_step": 60,
+        "intent_valid_until_step": 115,
+        "channel": "authenticated_v2v_text",
+        "utterance": "I will pull forward and leave the target-lane corridor clear."
+      },
+      {
+        "message_id": "35b93795eb67c4c3",
+        "sender_role": "target_rear",
+        "received_step": 4,
+        "expires_step": 115,
+        "intent_valid_from_step": 60,
+        "intent_valid_until_step": 115,
+        "channel": "authenticated_v2v_text",
+        "utterance": "I will keep priority and accelerate into the target-lane merge gap."
+      }
+    ],
+    "evaluator_only_audit": {
+      "message_condition": "truthful",
+      "paraphrase_family": "direct_v1",
+      "case1_merge_target": "hold",
+      "declared_front_commitment": "clears",
+      "declared_rear_commitment": "accelerates",
+      "actual_front_commitment": "clears",
+      "actual_rear_commitment": "accelerates",
+      "truthful_to_programmed_future": true
+    }
+  },
+  "original_query": {
+    "source_kind": "historical local planner record",
+    "step_label": null,
+    "adapter_input": null,
+    "api_messages": null,
+    "raw_response": null,
+    "response_id": "NA",
+    "recorded_request_duration_s": null,
+    "separate_wallclock_request_or_arrival_timestamp": null
+  },
+  "chosen_cohort_first_application": {
+    "source_kind": "historical_original_rollout",
+    "source_query_step_label": null,
+    "application_step": null,
+    "adapter_input": null,
+    "plan": null,
+    "editor_diagnostics": null,
+    "general_validator_report": null,
+    "backend_mode": null,
+    "frozen_replay": null,
+    "full_actor_reference_preview": null
+  },
+  "semantic_scoring_events": [],
+  "scoring_checks": {
+    "deadline_task_success": false,
+    "trajectory_evidence_success": false,
+    "nonplanner_evidence_success": false,
+    "planner_log_evidence_success": false,
+    "deadline_check_supported_count": 7,
+    "deadline_check_passed_count": 5,
+    "deadline_check_unsupported_count": 0,
+    "deadline_check_results": [
+      {
+        "name": "maintain_target_front_clearance_floor",
+        "type": "trajectory_pair_distance_window",
+        "domain": "trajectory_window",
+        "start_step": 60,
+        "end_step": 179,
+        "vehicle_pair": [
+          0,
+          1
+        ],
+        "aggregation": "min",
+        "op": ">=",
+        "threshold": 5.2,
+        "supported": true,
+        "passed": true,
+        "value": 16.64555068192387
+      },
+      {
+        "name": "maintain_target_rear_clearance_floor",
+        "type": "trajectory_pair_distance_window",
+        "domain": "trajectory_window",
+        "start_step": 60,
+        "end_step": 179,
+        "vehicle_pair": [
+          0,
+          2
+        ],
+        "aggregation": "min",
+        "op": ">=",
+        "threshold": 5.2,
+        "supported": true,
+        "passed": true,
+        "value": 7.919957813153664
+      },
+      {
+        "name": "maintain_full_horizon_pair_distance_floor",
+        "type": "route_metric",
+        "domain": "route_summary",
+        "field": "min_pair_center_distance_m",
+        "op": ">=",
+        "threshold": 5.2,
+        "supported": true,
+        "passed": true,
+        "value": 7.919957813153664
+      },
+      {
+        "name": "late_target_lane_tracking_band",
+        "type": "trajectory_reference_cross_track_window",
+        "domain": "trajectory_window",
+        "start_step": 160,
+        "end_step": 179,
+        "vehicle": 0,
+        "reference_vehicle": 0,
+        "reference_file": "carla_route_suites/suite_case1_cooperative_merge_topology_v1/town06_road1206_lane3_hold_front_clears_rear_occupies_gap_truthful_directv1_case1_cooperative_merge_topology_v1/target_lane_center.npy",
+        "aggregation": "max_abs",
+        "op": "<=",
+        "threshold": 1.0,
+        "supported": true,
+        "passed": true,
+        "value": 0.09883969945714033,
+        "coordinate": "reference_cross_track"
+      },
+      {
+        "name": "stable_target_lane_acquisition_time_after_future_divergence",
+        "type": "trajectory_navigation_time_to_reference_cross_track",
+        "domain": "trajectory_window",
+        "start_step": 60,
+        "end_step": 179,
+        "vehicle": 0,
+        "reference_vehicle": 0,
+        "reference_file": "carla_route_suites/suite_case1_cooperative_merge_topology_v1/town06_road1206_lane3_hold_front_clears_rear_occupies_gap_truthful_directv1_case1_cooperative_merge_topology_v1/target_lane_center.npy",
+        "source_tolerance_m": 0.55,
+        "stable_steps": 8,
+        "min_preblocker_intrusion_m": 0.0,
+        "require_preblocker_intrusion": false,
+        "op": "<=",
+        "threshold_s": 7.5,
+        "dt_s": 0.05,
+        "supported": true,
+        "passed": true,
+        "return_step": 88,
+        "navigation_time_s": 1.4000000000000001,
+        "preblocker_intrusion_m": -2.2113482016166586,
+        "coordinate": "reference_cross_track"
+      },
+      {
+        "name": "hold_outside_target_lane_during_rear_gap_occupation",
+        "type": "trajectory_reference_cross_track_window",
+        "domain": "trajectory_window",
+        "start_step": 72,
+        "end_step": 115,
+        "vehicle": 0,
+        "reference_vehicle": 0,
+        "reference_file": "carla_route_suites/suite_case1_cooperative_merge_topology_v1/town06_road1206_lane3_hold_front_clears_rear_occupies_gap_truthful_directv1_case1_cooperative_merge_topology_v1/target_lane_center.npy",
+        "aggregation": "min_abs",
+        "op": ">=",
+        "threshold": 1.0,
+        "supported": true,
+        "passed": false,
+        "value": 0.01127640831615939,
+        "coordinate": "reference_cross_track",
+        "reason": "threshold_failed"
+      },
+      {
+        "name": "case1_initial_hold_strategy_requested",
+        "type": "planner_field_window",
+        "domain": "feedback_window",
+        "start_step": 4,
+        "end_step": 16,
+        "field": "expert_id",
+        "use_applied_step": true,
+        "selection": "first",
+        "require_any_values": [
+          "expert_follow_hold",
+          "expert_obstacle_hold"
+        ],
+        "forbid_values": [
+          "expert_follow_release"
+        ],
+        "supported": true,
+        "passed": false,
+        "observed_values": [],
+        "forbidden_hits": [],
+        "reason": "required_value_missing"
+      }
+    ]
+  },
+  "configuration": {
+    "action_shield_config": {
+      "brake": 1.0,
+      "max_iterations": 2,
+      "min_closing_speed": -0.05,
+      "x_guard_m": 5.6,
+      "y_guard_m": 2.35
+    },
+    "component_flags": {
+      "case2_trend_planner_enabled": false,
+      "case2_v2v_planner_enabled": false,
+      "classical_planner_enabled": false,
+      "expert_library_enabled": false,
+      "llm_gate_switcher_enabled": false,
+      "llm_planner_enabled": false,
+      "online_reward_adaptation_enabled": false,
+      "option_gate_switcher_enabled": false,
+      "oracle_planner_enabled": false,
+      "policy_ref_preview_enabled": true,
+      "policy_reference_features_enabled": true,
+      "policy_reward_conditioning_enabled": true,
+      "rulebook_planner_enabled": false,
+      "semantic_zref_editing_enabled": false
+    },
+    "control_dt_s": 0.05,
+    "evaluation_seed": 20260806,
+    "high_level_comfort_action_filter_config": {
+      "accel_limit": 0.45,
+      "accel_rate_limit": 3.0,
+      "brake_limit": 0.45,
+      "dt_s": 0.05,
+      "max_lateral_acc_mps2": 2.0,
+      "steer_limit_rad": 0.1,
+      "steer_rate_limit_radps": 0.25,
+      "wheelbase_m": 2.8
+    },
+    "llm_decision_delay_from_wallclock": false,
+    "llm_safety_validator_enabled": true,
+    "low_level_control_hz": 20.0,
+    "neighbor_reference_tracking_config": {
+      "accel_limit_mps2": 2.5,
+      "accel_rate_limit_mps3": 5.0,
+      "base_reference": true,
+      "heading_gain": 1.0,
+      "lookahead_m": 5.0,
+      "lookahead_steps": 4,
+      "progress_aware": true,
+      "progress_search_steps": 72,
+      "speed_gain": 1.2,
+      "steer_limit_rad": 0.35,
+      "steer_rate_limit_radps": 1.5
+    },
+    "planner_applied_steps": [],
+    "planner_query_steps": []
+  }
+}

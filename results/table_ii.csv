@@ -1,0 +1,7 @@
+method,release_valid_n,release_denominator,release_mean_s,release_mean_exact,release_mean_3dp,hold_safe,hold_denominator,task_success,task_denominator,semantic_correct,semantic_denominator
+TSAC,12,12,1.4,7/5,1.400,0,12,12,24,NA,NA
+Classical gap/TTC,12,12,1.0958333333333334,263/240,1.096,0,12,12,24,12,24
+Deterministic fast gate,12,12,0.9958333333333333,239/240,0.996,0,12,12,24,12,24
+Keyword parser,12,12,3.0125,241/80,3.013,12,12,24,24,15,24
+LLM-TSAC,12,12,1.1458333333333333,55/48,1.146,12,12,24,24,24,24
+Direct label,12,12,1.0833333333333333,13/12,1.083,12,12,24,24,24,24
